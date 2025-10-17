@@ -1,0 +1,6 @@
+pathlib
+requests
+python-dateutil
+pytest
+mock
+flake8
