@@ -1054,11 +1054,10 @@ class ArtifactoryPath(pathlib.Path, PureArtifactoryPath):
         """Iterate over the files in this directory.  Does not yield any
         result for the special paths '.' and '..'.
         """
-        for name in self._accessor.listdir(self):
-            if name in ['.', '..']:
-                # Yielding a path object for these makes little sense
-                continue
-            yield self._make_child_relpath(name)
+        import os
+        for item in os.listdir(self.path):
+            if item not in ('.', '..'):
+                yield item
 
     def open(self, mode='r', buffering=-1, encoding=None,
              errors=None, newline=None):
