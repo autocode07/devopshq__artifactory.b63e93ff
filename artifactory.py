@@ -1012,12 +1012,25 @@ class ArtifactoryPath(pathlib.Path, PureArtifactoryPath):
         """
         Join two paths with '/'
         """
-        obj = super(ArtifactoryPath, self).__truediv__(key)
-        obj.auth = self.auth
-        obj.verify = self.verify
-        obj.cert = self.cert
-        obj.session = self.session
-        return obj
+        # Convert both parts to strings
+        left = str(self)
+        right = str(key)
+    
+        # Handle empty cases
+        if not left:
+            return type(self)(right)
+        if not right:
+            return type(self)(left)
+    
+        # Remove trailing slash from left and leading slash from right
+        left = left.rstrip('/')
+        right = right.lstrip('/')
+    
+        # Join with single slash
+        joined = left + '/' + right
+    
+        # Return new instance of same type
+        return type(self)(joined)
 
     def __rtruediv__(self, key):
         """
