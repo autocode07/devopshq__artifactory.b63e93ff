@@ -376,10 +376,10 @@ class _ArtifactoryFlavour(pathlib._Flavour):
             drv = parts[0] + mark.rstrip(sep)
             rest = sep + mark.join(parts[1:])
         elif part.endswith(mark.rstrip(sep)):
+            rest = part
+        else:
             drv = part
             rest = ''
-        else:
-            rest = part
 
         if not rest:
             return drv, '', ''
