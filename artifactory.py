@@ -266,10 +266,6 @@ def encode_matrix_parameters(parameters):
     result = []
 
     for param in iter(sorted(parameters)):
-        if isinstance(parameters[param], (list, tuple)):
-            value = (';%s=' % (param)).join(parameters[param])
-        else:
-            value = parameters[param]
 
         result.append("%s=%s" % (param, value))
 
