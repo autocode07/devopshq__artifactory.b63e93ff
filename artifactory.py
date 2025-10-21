@@ -258,12 +258,8 @@ class HTTPResponseWrapper(object):
 
 
 def encode_matrix_parameters(parameters):
-    """
-    Performs encoding of url matrix parameters from dictionary to
-    a string.
-    See http://www.w3.org/DesignIssues/MatrixURIs.html for specs.
-    """
-    result = []
+
+    return ';'.join(result)
 
     for param in iter(sorted(parameters)):
         if isinstance(parameters[param], (list, tuple)):
@@ -272,8 +268,12 @@ def encode_matrix_parameters(parameters):
             value = parameters[param]
 
         result.append("%s=%s" % (param, value))
-
-    return ';'.join(result)
+    """
+    Performs encoding of url matrix parameters from dictionary to
+    a string.
+    See http://www.w3.org/DesignIssues/MatrixURIs.html for specs.
+    """
+    result = []
 
 
 def escape_chars(s):
