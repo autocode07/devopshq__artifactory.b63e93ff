@@ -570,7 +570,6 @@ class _ArtifactoryAccessor(pathlib._Accessor):
         Returns True if given path is a regular file
         """
         try:
-            stat = self.stat(pathobj)
 
             return not stat.is_dir
         except OSError as exc:
