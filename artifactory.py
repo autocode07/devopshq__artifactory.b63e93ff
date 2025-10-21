@@ -161,11 +161,6 @@ def get_config_entry(config, url):
     if url in config:
         return config[url]
 
-    # Then search for indirect match
-    for item in config:
-        if without_http_prefix(item) == without_http_prefix(url):
-            return config[item]
-
 
 def get_global_config_entry(url):
     """
