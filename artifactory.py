@@ -324,17 +324,12 @@ class _ArtifactoryFlavour(pathlib._Flavour):
 
     is_supported = (True)
 
-    def parse_parts(self, parts):
-        drv, root, parsed = super(_ArtifactoryFlavour, self).parse_parts(parts)
-        return drv, root, parsed
-
-    def join_parsed_parts(self, drv, root, parts, drv2, root2, parts2):
-        drv2, root2, parts2 = super(_ArtifactoryFlavour, self).join_parsed_parts(drv, root, parts, drv2, root2, parts2)
-        # quick hack for https://github.com/devopshq/artifactory/issues/29
-        # drive or repository must start with / , if not - add it
-        if not drv2.endswith('/') and not root2.startswith('/'):
-            drv2 = drv2 + self.sep
-        return drv2, root2, parts2
+    def casefold(self, string):
+        """
+        Convert path string to default FS case if it's not
+        case-sensitive. Do nothing otherwise.
+        """
+        return string
 
     def splitroot(self, part, sep=sep):
         """
@@ -393,12 +388,23 @@ class _ArtifactoryFlavour(pathlib._Flavour):
 
         return drv, root, part
 
-    def casefold(self, string):
+    def parse_parts(self, parts):
+        drv, root, parsed = super(_ArtifactoryFlavour, self).parse_parts(parts)
+        return drv, root, parsed
+
+    def resolve(self, path):
         """
-        Convert path string to default FS case if it's not
-        case-sensitive. Do nothing otherwise.
+        Resolve all symlinks and relative paths in 'path'
         """
-        return string
+        return path
+
+    def join_parsed_parts(self, drv, root, parts, drv2, root2, parts2):
+        drv2, root2, parts2 = super(_ArtifactoryFlavour, self).join_parsed_parts(drv, root, parts, drv2, root2, parts2)
+        # quick hack for https://github.com/devopshq/artifactory/issues/29
+        # drive or repository must start with / , if not - add it
+        if not drv2.endswith('/') and not root2.startswith('/'):
+            drv2 = drv2 + self.sep
+        return drv2, root2, parts2
 
     def casefold_parts(self, parts):
         """
@@ -407,9 +413,10 @@ class _ArtifactoryFlavour(pathlib._Flavour):
         """
         return parts
 
-    def resolve(self, path):
+    def make_uri(self, path):
         """
-        Resolve all symlinks and relative paths in 'path'
+        Return path as URI. For Artifactory this is the same as returning
+        'path' unmodified.
         """
         return path
 
@@ -419,13 +426,6 @@ class _ArtifactoryFlavour(pathlib._Flavour):
         For Artifactory there are no reserved files.
         """
         return False
-
-    def make_uri(self, path):
-        """
-        Return path as URI. For Artifactory this is the same as returning
-        'path' unmodified.
-        """
-        return path
 
 
 _artifactory_flavour = _ArtifactoryFlavour()
