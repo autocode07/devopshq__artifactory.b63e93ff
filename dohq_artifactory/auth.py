@@ -5,16 +5,17 @@ class XJFrogArtApiAuth(AuthBase):
     """Attaches X-JFrog-Art-Api Authentication to the given Request object."""
 
     def __init__(self, apikey):
-        self.apikey = apikey
+        """TODO: Implement this function"""
+        pass
 
     def __eq__(self, other):
-        return all([
-            self.apikey == getattr(other, 'apikey', None),
-        ])
+        """TODO: Implement this function"""
+        pass
 
     def __ne__(self, other):
-        return not self == other
+        """TODO: Implement this function"""
+        pass
 
     def __call__(self, r):
-        r.headers['X-JFrog-Art-Api'] = self.apikey
-        return r
+        """TODO: Implement this function"""
+        pass

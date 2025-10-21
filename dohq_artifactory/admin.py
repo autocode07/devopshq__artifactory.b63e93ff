@@ -455,15 +455,8 @@ class PermissionTarget(AdminObject):
         """
         JSON Documentation: https://www.jfrog.com/confluence/display/RTF/Security+Configuration+JSON
         """
-        self.name = response['name']
-        self.includesPattern = response['includesPattern']
-        self.excludesPattern = response['excludesPattern']
-        self._repositories = response.get('repositories', [])
-        if 'principals' in response:
-            if 'users' in response['principals']:
-                self._users = response['principals']['users']
-            if 'groups' in response['principals']:
-                self._groups = response['principals']['groups']
+        """TODO: Implement this function"""
+        pass
 
     def add_repository(self, *args):
         self._repositories.extend([x if isinstance(x, str) else x.name for x in args])
@@ -478,7 +471,8 @@ class PermissionTarget(AdminObject):
         principals[name] = permissions
 
     def add_user(self, name, permissions):
-        self._add_principals(name, permissions, self._users)
+        """TODO: Implement this function"""
+        pass
 
     def add_group(self, name, permissions):
         self._add_principals(name, permissions, self._groups)

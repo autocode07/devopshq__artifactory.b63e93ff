@@ -729,21 +729,8 @@ class _ArtifactoryAccessor(pathlib._Accessor):
         """
         Copy artifact from src to dst
         """
-        url = '/'.join([src.drive,
-                        'api/copy',
-                        str(src.relative_to(src.drive)).rstrip('/')])
-
-        params = {'to': str(dst.relative_to(dst.drive)).rstrip('/'),
-                  'suppressLayouts': int(suppress_layouts)}
-
-        text, code = self.rest_post(url,
-                                    params=params,
-                                    session=src.session,
-                                    verify=src.verify,
-                                    cert=src.cert)
-
-        if code not in [200, 201]:
-            raise RuntimeError("%s" % text)
+        """TODO: Implement this function"""
+        pass
 
     def move(self, src, dst):
         """
@@ -879,7 +866,7 @@ class _FakePathTemplate(object):
         self._accessor = accessor
 
 
-class ArtifactoryPath(pathlib.Path, PureArtifactoryPath):
+class ArtifactoryPath(PureArtifactoryPath):
     """
     Implements fully-featured pathlib-like Artifactory interface
     Unless explicitly mentioned, all methods copy the behaviour
@@ -1037,13 +1024,7 @@ class ArtifactoryPath(pathlib.Path, PureArtifactoryPath):
     def _make_child(self, args):
         obj = super(ArtifactoryPath, self)._make_child(args)
         obj.auth = self.auth
-        obj.verify = self.verify
-        obj.cert = self.cert
-        obj.session = self.session
-        return obj
-
-    def _make_child_relpath(self, args):
-        obj = super(ArtifactoryPath, self)._make_child_relpath(args)
+        obj.verify = self.ver(ArtifactoryPath, self)._make_child_relpath(args)
         obj.auth = self.auth
         obj.verify = self.verify
         obj.cert = self.cert
@@ -1093,7 +1074,8 @@ class ArtifactoryPath(pathlib.Path, PureArtifactoryPath):
         """
         Whether this path is a directory.
         """
-        return self._accessor.is_dir(self)
+        """TODO: Implement this function"""
+        pass
 
     def is_file(self):
         """
