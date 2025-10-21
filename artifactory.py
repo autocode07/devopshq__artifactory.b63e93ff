@@ -733,8 +733,10 @@ class _ArtifactoryAccessor(pathlib._Accessor):
                         'api/copy',
                         str(src.relative_to(src.drive)).rstrip('/')])
 
-        params = {'to': str(dst.relative_to(dst.drive)).rstrip('/'),
-                  'suppressLayouts': int(suppress_layouts)}
+        params = {'to': str(dst.relative_to(dst.drive)).rstrip('/')}
+    
+        if suppress_layouts:
+            params['suppressLayouts'] = '1'
 
         text, code = self.rest_post(url,
                                     params=params,
